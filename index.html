@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miscast | The Presentation of Self</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Archivo+Black&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #C15A45;
+            --accent-dim: rgba(193, 90, 69, 0.18);
+            --accent-line: rgba(193, 90, 69, 0.3);
+            --bg: #181818;
+            --bg-panel: #111111;
+            --text: #F0EDE8;
+            --text-dim: #9A9390;
+            --glitch-1: #ff2d6b;
+            --glitch-2: #00e8d8;
+        }
+
+        body {
+            font-family: 'Google Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 18px;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        /* Noise overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 72px 32px 100px;
+        }
+
+        /* ── Header ── */
+        .masthead {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 64px;
+        }
+
+        .pub-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .pub-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .pub-divider {
+            width: 1px;
+            height: 12px;
+            background: var(--text-dim);
+            opacity: 0.4;
+        }
+
+        .section-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            position: relative;
+        }
+
+        .section-name::before {
+            content: attr(data-text);
+            position: absolute;
+            left: -1.5px;
+            top: 0.5px;
+            color: var(--glitch-1);
+            clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+            animation: glitch-slice 5s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes glitch-slice {
+            0%, 92%, 100% { transform: translateX(0); opacity: 0; }
+            93% { transform: translateX(3px); opacity: 0.7; }
+            95% { transform: translateX(-2px); opacity: 0.5; }
+            97% { transform: translateX(1px); opacity: 0.6; }
+            99% { transform: translateX(0); opacity: 0; }
+        }
+
+        /* ── Title block ── */
+        .title-block {
+            margin-bottom: 52px;
+        }
+
+        h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(18px, 5.5vw, 52px);
+            line-height: 1.08;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            white-space: nowrap;
+        }
+
+        .subtitle {
+            font-family: 'Google Sans', sans-serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 18px;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        /* ── Intro ── */
+        .intro {
+            border-left: 2px solid var(--accent);
+            padding: 24px 28px;
+            margin-bottom: 60px;
+            background: var(--bg-panel);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.75;
+        }
+
+        .intro p + p {
+            margin-top: 14px;
+        }
+
+        /* ── Progress ── */
+        .progress-track {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 56px;
+        }
+
+        .progress-pip {
+            height: 2px;
+            flex: 1;
+            background: rgba(255,255,255,0.08);
+            transition: background 0.5s ease;
+        }
+
+        .progress-pip.filled {
+            background: var(--accent);
+        }
+
+        /* ── Scenario ── */
+        .scenario {
+            margin-bottom: 64px;
+            animation: fadeUp 0.55s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .scenario-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .scenario-text {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.75;
+            margin-bottom: 30px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--accent-line);
+        }
+
+        /* ── Options ── */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.07);
+            padding: 22px 26px;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.2s, background 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.25s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent-line);
+            transform: translateX(4px);
+        }
+
+        .option:hover::after {
+            transform: scaleY(1);
+        }
+
+        .option.selected {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+            transform: translateX(4px);
+            pointer-events: none;
+        }
+
+        .option.selected::after {
+            transform: scaleY(1);
+        }
+
+        .option.dimmed {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .option-key {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .option-text {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.65;
+            color: var(--text);
+        }
+
+        /* ── Result ── */
+        .result {
+            display: none;
+            margin-top: 28px;
+            padding: 30px 32px;
+            border: 1px solid var(--accent);
+            background: linear-gradient(135deg, rgba(193,90,69,0.12), rgba(193,90,69,0.04));
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .result-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .result-text {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .result-analysis {
+            font-size: 18px;
+            font-weight: 400;
+            color: #DAD7D2;
+            line-height: 1.8;
+            padding-top: 16px;
+            border-top: 1px solid var(--accent-line);
+        }
+
+        /* ── Final profile ── */
+        .final-profile {
+            display: none;
+            margin-top: 72px;
+            padding: 48px 40px;
+            border: 2px solid var(--accent);
+            background: var(--bg-panel);
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .final-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .final-profile-name {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(24px, 4vw, 34px);
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .final-profile-text {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .final-profile-subtext {
+            font-size: 18px;
+            font-weight: 400;
+            color: #DAD7D2;
+            line-height: 1.8;
+            padding-top: 18px;
+            border-top: 1px solid var(--accent-line);
+        }
+
+        .reset-btn {
+            display: inline-block;
+            margin-top: 32px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--accent);
+            border: none;
+            padding: 14px 28px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #a8402d;
+            transform: translateY(-2px);
+        }
+
+        /* ── Citation ── */
+        .citation {
+            margin-top: 80px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .container { max-width: 100%; padding: 60px 40px 100px; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 40px 18px 72px; }
+            .masthead { gap: 12px; margin-bottom: 44px; }
+            .intro { padding: 18px 20px; font-size: 16px; line-height: 1.7; }
+            .scenario-text { font-size: 16px; }
+            .option { padding: 18px 20px; }
+            .option-text { font-size: 16px; }
+            .result { padding: 20px 18px; }
+            .result-title { font-size: 17px; }
+            .result-text { font-size: 16px; }
+            .result-analysis { font-size: 15px; }
+            .final-profile { padding: 28px 20px; }
+            .final-profile-text { font-size: 16px; }
+            .final-profile-subtext { font-size: 15px; }
+            .citation { font-size: 15px; }
+            h1 { letter-spacing: -0.3px; }
+        }
+
+        @media (max-width: 380px) {
+            .container { padding: 32px 14px 60px; }
+            .intro { font-size: 15px; }
+            .scenario-text { font-size: 15px; }
+            .option-text { font-size: 15px; }
+            .result-text { font-size: 15px; }
+            .result-analysis { font-size: 14px; }
+            .final-profile-text { font-size: 15px; }
+            .final-profile-subtext { font-size: 14px; }
+        }
+
+        @media (hover: none) {
+            .option:hover {
+                transform: none;
+                border-color: rgba(255,255,255,0.07);
+                background: var(--bg-panel);
+            }
+            .option:hover::after { transform: scaleY(0); }
+            .reset-btn:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="masthead">
+        <span class="pub-name"><a href="https://thesubtextreview.com">The Subtext Review</a></span>
+        <div class="pub-divider"></div>
+        <span class="section-name" data-text="Miscast">Miscast</span>
+    </div>
+
+    <div class="title-block">
+        <h1>Please Behave Normally</h1>
+        <p class="subtitle">A social performance diagnostic in four scenarios</p>
+    </div>
+
+    <div class="intro">
+        <p>You already know that every social situation is a performance. You just don’t think about it in those terms because doing so would make it considerably worse.</p>
+        <p>Unfortunate timing, then. The four scenarios below have malfunctioned. The usual rules no longer apply. What happens next is, technically, up to you.</p>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-pip" id="pip-1"></div>
+        <div class="progress-pip" id="pip-2"></div>
+        <div class="progress-pip" id="pip-3"></div>
+        <div class="progress-pip" id="pip-4"></div>
+    </div>
+
+    <!-- Scenario 1 -->
+    <div class="scenario" id="scenario-1">
+        <div class="scenario-label">Scenario 01: Elevator Malfunction</div>
+        <div class="scenario-text">
+            You step into an elevator with your CEO and your childhood rival. The doors close and the lights flicker. Suddenly, everyone in the elevator can hear one another's internal monologue out loud. The elevator starts ascending. Painfully slowly.
+        </div>
+        <div class="options">
+            <div class="option" onclick="selectOption(1,'A')">
+                <div class="option-key">01</div>
+                <div class="option-text">Begin narrating what you see through the elevator window in exhaustive detail. Flood the channel. Let nothing else in.</div>
+            </div>
+            <div class="option" onclick="selectOption(1,'B')">
+                <div class="option-key">02</div>
+                <div class="option-text">Acknowledge the glitch directly: "Well. This is deeply uncomfortable for everyone."</div>
+            </div>
+            <div class="option" onclick="selectOption(1,'C')">
+                <div class="option-key">03</div>
+                <div class="option-text">Think deliberately and precisely about how composed you are. Perform only thoughts that reinforce the version of yourself you'd choose to broadcast.</div>
+            </div>
+            <div class="option" onclick="selectOption(1,'D')">
+                <div class="option-key">04</div>
+                <div class="option-text">Begin thinking in elaborate metaphors and unanswerable philosophical questions. Turn your mind into something nobody knows how to read.</div>
+            </div>
+        </div>
+        <div class="result" id="result-1"></div>
+    </div>
+
+    <!-- Scenario 2 -->
+    <div class="scenario hidden" id="scenario-2" style="display:none;">
+        <div class="scenario-label">Scenario 02: Mirror Reversal</div>
+        <div class="scenario-text">
+            You arrive at a dinner party to find everyone is performing the social role of the person seated to their left. You are between a well-known novelist and a venture capitalist. You are now the venture capitalist.
+        </div>
+        <div class="options">
+            <div class="option" onclick="selectOption(2,'A')">
+                <div class="option-key">01</div>
+                <div class="option-text">Commit entirely. Research talking points on your phone under the table. Adopt the mannerisms, vocabulary, and confidence. Disappear into it.</div>
+            </div>
+            <div class="option" onclick="selectOption(2,'B')">
+                <div class="option-key">02</div>
+                <div class="option-text">Perform an exaggerated, slightly heightened version of the role. Make it clear, without saying so, that you're inhabiting it rather than becoming it.</div>
+            </div>
+            <div class="option" onclick="selectOption(2,'C')">
+                <div class="option-key">03</div>
+                <div class="option-text">Refuse. Sit in deliberate silence, or speak only as yourself. Let the dinner's social contract collapse around you.</div>
+            </div>
+            <div class="option" onclick="selectOption(2,'D')">
+                <div class="option-key">04</div>
+                <div class="option-text">Play the role, but infuse it with your own speech patterns and values until a third character emerges. It's neither you nor them.</div>
+            </div>
+        </div>
+        <div class="result" id="result-2"></div>
+    </div>
+
+    <!-- Scenario 3 -->
+    <div class="scenario" id="scenario-3" style="display:none;">
+        <div class="scenario-label">Scenario 03: Audience Fracture</div>
+        <div class="scenario-text">
+            Mid-presentation, the room splits: half the audience comprises your professional colleagues, the other half your family from fifteen years ago. Both are watching you simultaneously. Your slides remain unchanged.
+        </div>
+        <div class="options">
+            <div class="option" onclick="selectOption(3,'A')">
+                <div class="option-key">01</div>
+                <div class="option-text">Address both audiences separately, switching register depending on which half you're facing. Accept complete fragmentation.</div>
+            </div>
+            <div class="option" onclick="selectOption(3,'B')">
+                <div class="option-key">02</div>
+                <div class="option-text">Ignore the family members entirely. Maintain the professional presentation as if nothing has changed.</div>
+            </div>
+            <div class="option" onclick="selectOption(3,'C')">
+                <div class="option-key">03</div>
+                <div class="option-text">Acknowledge both audiences openly. Find a register that belongs to neither version of you.</div>
+            </div>
+            <div class="option" onclick="selectOption(3,'D')">
+                <div class="option-key">04</div>
+                <div class="option-text">Abandon the presentation entirely. Claim an emergency. Some performances are simply not survivable.</div>
+            </div>
+        </div>
+        <div class="result" id="result-3"></div>
+    </div>
+
+    <!-- Scenario 4 -->
+    <div class="scenario" id="scenario-4" style="display:none;">
+        <div class="scenario-label">Scenario 04: Time-Delay Glitch</div>
+        <div class="scenario-text">
+            On a first date, you discover that everything you say reaches your date on a three-minute delay. Everything they say reaches you instantly. You are, in effect, having a conversation with yourself from three minutes ago.
+        </div>
+        <div class="options">
+            <div class="option" onclick="selectOption(4,'A')">
+                <div class="option-key">01</div>
+                <div class="option-text">Script everything in advance. Construct a tightly managed performance that accounts for their likely responses before they occur.</div>
+            </div>
+            <div class="option" onclick="selectOption(4,'B')">
+                <div class="option-key">02</div>
+                <div class="option-text">Abandon planning entirely. Speak freely and let the delayed version of yourself manage the consequences.</div>
+            </div>
+            <div class="option" onclick="selectOption(4,'C')">
+                <div class="option-key">03</div>
+                <div class="option-text">Make the glitch the subject. Acknowledge the delay explicitly and build the conversation around the rupture itself.</div>
+            </div>
+            <div class="option" onclick="selectOption(4,'D')">
+                <div class="option-key">04</div>
+                <div class="option-text">Go nearly silent. Let gesture, expression, and carefully chosen pauses carry everything language cannot.</div>
+            </div>
+        </div>
+        <div class="result" id="result-4"></div>
+    </div>
+
+    <!-- Final Profile -->
+    <div class="final-profile" id="final-profile">
+        <div class="final-tag">Performance Profile</div>
+        <div class="final-profile-name" id="profile-name"></div>
+        <div class="final-profile-text" id="profile-text"></div>
+        <div class="final-profile-subtext" id="profile-subtext"></div>
+        <button class="reset-btn" onclick="resetQuiz()">Run Diagnostic Again</button>
+    </div>
+
+    <div class="citation">
+        <em>Inspired by Erving Goffman</em>
+    </div>
+
+</div>
+
+<script>
+const responses = {};
+
+const results = {
+    1: {
+        A: {
+            title: "Aggressive Ambient Noise",
+            text: "You've turned yourself into a nature documentary. Nothing wrong with that. If people are too busy tracking the elevator ceiling tiles to notice your inner life unraveling, the strategy is technically working.",
+            analysis: "This is a form of what Goffman would describe as impression management or defensive face-work, meaning what most people call \"absolutely not letting that happen.\" The entertaining footnote is that the sheer effort of concealment tends to be more revealing than whatever you were hiding."
+        },
+        B: {
+            title: "Solidarity Gambit",
+            text: "You've done the bravest and most socially dangerous thing available to you: told the truth about what's happening. It either resets the room entirely or makes the remaining twelve floors feel like a geological era.",
+            analysis: "Goffman would describe this as a form of breaking frame, meaning stepping outside the performance to acknowledge it. It’s a generous move that assumes other people want to be released from the act. Sometimes they do. Sometimes they really, really don’t."
+        },
+        C: {
+            title: "Fully Committed",
+            text: "You've decided the solution to an involuntary broadcast is to curate it. Your inner monologue is now a press release. Sounds exhausting, but impressively disciplined.",
+            analysis: "This is impression management taken somewhere past its logical extreme; the backstage has been folded up and put away. Whether this is a personality trait or a coping mechanism is, perhaps, the same question."
+        },
+        D: {
+            title: "Strategic Incoherence",
+            text: "You've made yourself unreadable. It's an elegant solution; nobody knows what to do with someone who is loudly contemplating whether time exists. The obscure is reliably mistaken for the profound.",
+            analysis: "Goffman described this as mystification: the deliberate cultivation of inscrutability as a form of social distance. It works. People tend to leave the mysterious alone, partly out of respect and partly out of self-preservation."
+        }
+    },
+    2: {
+        A: {
+            title: "Method Acting, No Notes",
+            text: "You've decided the role is yours now. Mannerisms, vocabulary, ambient confidence...all of it. There's something almost admirable about the commitment, and something slightly alarming about how quickly you got there.",
+            analysis: "Goffman argued that this is more or less what the self is: a learned performance, assembled from context and expectation. You've just made the process visible. The question he'd leave you with is whether you'll remember your original lines."
+        },
+        B: {
+            title: "Performing the Performance",
+            text: "You’re playing the venture capitalist while wearing invisible quotation marks. You’re fully present in the role, but somehow also hovering above it, watching yourself do it. That’s a skill. It’s also a very particular kind of exhaustion.",
+            analysis: "Goffman called this \"role distance,\" meaning the art of signaling that you’re more than the role you’re currently occupying. It preserves something of yourself, communicates a kind of sophistication, and—if slightly overdone—makes you look like you think you’re too good for the dinner party."
+        },
+        C: {
+            title: "Terms Rejected",
+            text: "You've declined the premise. Not the role specifically, but the entire idea that you're required to perform one. The dinner continues around you like the weather. You sit in it as yourself, which is either principled or very uncomfortable, depending on who you ask.",
+            analysis: "Goffman believed social situations are held together by a collective willingness to play along. Withdraw that willingness and the whole thing wobbles. It's a genuine act of disruption. He would also likely note, not unkindly, that it tends to be a lonely one."
+        },
+        D: {
+            title: "Third Option",
+            text: "You've played the venture capitalist the way you would play any role: by letting yourself bleed into it until something new comes out the other side. The character that emerges speaks in your cadences but has its own credit history.",
+            analysis: "Goffman hinted at this: that skilled social performers don't just reproduce roles but they improvise within them. You're not refusing the script or following it. Instead, you're rewriting it in the margins, in real time, which is either creative or deeply disorienting for the novelist on your right."
+        }
+    },
+    3: {
+        A: {
+            title: "Simultaneous Broadcast",
+            text: "You’ve accepted the situation and split accordingly: a professional register for the colleagues, something softer and slightly mortifying for the family. You are two people at once, which is, according to Goffman, more or less always true.",
+            analysis: "We perform different selves for different audiences as a matter of course. What this scenario does is remove the buffer between them. The professional version of you and the fifteen-year-ago version are now in the same room, and neither one is quite comfortable about it."
+        },
+        B: {
+            title: "Selected Audience",
+            text: "You've chosen your audience and made everyone else into furniture. Your family is present but not—for the purposes of this presentation—an audience. It's a clean solution with the slightly uncomfortable quality of all clean solutions.",
+            analysis: "Goffman called this \"audience segregation,\" which refers to the everyday work of keeping different audiences apart so they don't witness performances meant for someone else. You've enforced it without physical separation, which takes a particular kind of focused attention and a willingness to simply not make eye contact with your mother."
+        },
+        C: {
+            title: "Looking for a Third Register",
+            text: "You're trying to find a version of yourself that can address both rooms at once. In effect, something that belongs to neither performance but isn't a betrayal of either. It probably doesn't exist, but you're looking for it anyway.",
+            analysis: "Goffman was skeptical. The unified self that can face all audiences simultaneously and remain coherent is, by his account, mostly a fiction we tell ourselves between social situations. You're conducting the experiment in real time, in front of both your line manager and the person who watched you cry at a school play."
+        },
+        D: {
+            title: "Tactical Evacuation",
+            text: "You've decided the most competent thing you can do here is leave. The presentation cannot fail if there is no presentation. There is a kind of genius in this, sitting right next to a kind of cowardice, and it's genuinely hard to tell them apart.",
+            analysis: "Goffman understood that abandoning the stage is sometimes the rational move. He would also point out, gently, that the decision to exit is still a performance; it has an audience and communicates something, and everyone in the room is going to talk about it afterward."
+        }
+    },
+    4: {
+        A: {
+            title: "Pre-Emptive Choreography",
+            text: "You've turned the date into a game of three-dimensional chess where one of the players is you from three minutes ago. Every line you say is also a response to something they haven't heard yet. This is either impressive or deeply romantic, depending on how the evening goes.",
+            analysis: "Goffman saw interaction as collaborative performance. This makes it something stranger, where your scene partner is a version of yourself already off-stage. The delay makes visible what's usually invisible: that we are always, to some extent, managing the impression left by the words we've already said."
+        },
+        B: {
+            title: "Outsourced Consequences",
+            text: "You've decided past-you can deal with it. You’re going to say things, and in three minutes they will land somewhere; what happens then is a future problem. There's something philosophically interesting about this, and something that's going to make for a very strange evening.",
+            analysis: "This is a direct bet against the Goffmanian premise: that managing how we come across is a necessary and ongoing project. You're wagering that being genuinely present creates a better impression than any managed version could. Bold. Possibly correct. Very hard to recover from if wrong."
+        },
+        C: {
+            title: "The Glitch as the Date",
+            text: "You've made the rupture the subject. Instead of performing around the delay, you've handed it to both of you as a thing to examine together, which is either a very sophisticated form of connection or an extremely unusual first date, and possibly both.",
+            analysis: "Goffman would call this a form of \"keying,\" meaning taking an existing social frame and deliberately retuning it into something else. Instead of ignoring the constructed nature of the interaction, you’re making it the shared subject. This requires the other person to be game. Not everyone is."
+        },
+        D: {
+            title: "Everything Except Words",
+            text: "You've concluded that language, with its three-minute latency, is the problem, and gone around it. Gesture, expression, the particular weight of a pause...all of it arriving in real time, none of it bufferable. It's a lovely idea. It puts a lot of pressure on your eyebrows.",
+            analysis: "Goffman discussed what could be called \"body idiom,\" referring to the communication that happens apart from and around language. You're relying on it entirely. The signals transmit without delay, which is elegant. They're also harder to revise than words, which is the trade-off."
+        }
+    }
+};
+
+// ── Profile logic: score by most-chosen letter ──
+const profileData = {
+    A: {
+        name: "The Front-Stage Manager",
+        text: "Across four broken situations, your move was consistently toward control, whether of the frame, signal, or impression. The idea of the unmanaged self making an appearance feels genuinely dangerous to you. You're very good at this. You've had a lot of practice.",
+        subtext: "Goffman would recognize you immediately, and probably with some warmth. The question he'd likely leave you with is: what's backstage?"
+    },
+    B: {
+        name: "The Frame-Breaker",
+        text: "Your instinct, when the social contract starts showing its stitching, is to point at the seams. You name the performance while giving it. You invite everyone into the awareness that this is all, to some extent, constructed. You do it with enough wit that it reads as insight rather than sabotage. Usually.",
+        subtext: "Goffman would find you interesting and slightly tiring in equal measure. The cost of always seeing the frame is that you're never quite fully inside the picture. Whether that feels like freedom or loneliness probably depends on the day."
+    },
+    C: {
+        name: "The Strategic Refuser",
+        text: "When the script breaks, you don't improvise a new one. You put the script down. You're not necessarily avoiding the situation, but you are declining its terms. There's a difference, and you know there's a difference, which is part of what makes this a position rather than just a response.",
+        subtext: "Goffman would note, not unsympathetically, that refusal is still a performance. It only registers as disruption because there's an audience watching. As he’d point out, you’re still on stage. You’ve just chosen a different kind of role within the same theater."
+    },
+    D: {
+        name: "The Reality-Rewriter",
+        text: "You don’t accept situations as they arrive. Each broken scenario became something else in your hands: a different genre, a game, or a character who didn’t exist before you started playing them. This is creative and sometimes genuinely strange to be around.",
+        subtext: "Goffman would call you an improviser, meaning someone who understands that social roles are structures to play within, not scripts to follow. The risk is that not everyone in the room knows they're improvising too. The reward is that you occasionally produce something that wasn't possible before you walked in."
+    },
+    mixed: {
+        name: "The Adaptive Performer",
+        text: "You didn't have a consistent strategy, which is probably the most honest result. Different situations pulled different responses: management, refusal, transformation, and sometimes the radical move of just telling the truth about what was happening.",
+        subtext: "Goffman might say this is the most accurate account of how the self actually works: not a stable entity with a fixed approach, but something assembled on the fly from whatever the situation makes available. The flexibility is real, as is the occasional uncertainty about which version of yourself just showed up."
+    }
+};
+
+function selectOption(scenarioNum, choice) {
+    responses[scenarioNum] = choice;
+
+    // Update options display
+    const opts = document.querySelectorAll(`#scenario-${scenarioNum} .option`);
+    opts.forEach((opt, i) => {
+        const letter = ['A','B','C','D'][i];
+        if (letter === choice) {
+            opt.classList.add('selected');
+        } else {
+            opt.classList.add('dimmed');
+        }
+    });
+
+    // Fill and show result
+    const r = results[scenarioNum][choice];
+    const resultEl = document.getElementById(`result-${scenarioNum}`);
+    resultEl.innerHTML = `
+        <div class="result-tag">Analysis</div>
+        <div class="result-title">${r.title}</div>
+        <div class="result-text">${r.text}</div>
+        <div class="result-analysis">${r.analysis}</div>
+    `;
+    resultEl.style.display = 'block';
+
+    // Scroll result into view so user reads the insight
+    setTimeout(() => {
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+
+    // Fill progress pip
+    document.getElementById(`pip-${scenarioNum}`).classList.add('filled');
+
+    // Reveal next scenario silently — user scrolls when ready
+    setTimeout(() => {
+        if (scenarioNum < 4) {
+            document.getElementById(`scenario-${scenarioNum + 1}`).style.display = 'block';
+        } else {
+            showFinalProfile();
+        }
+    }, 1000);
+}
+
+function showFinalProfile() {
+    // Tally
+    const counts = { A: 0, B: 0, C: 0, D: 0 };
+    Object.values(responses).forEach(v => counts[v]++);
+    const max = Math.max(...Object.values(counts));
+    const leaders = Object.keys(counts).filter(k => counts[k] === max);
+
+    let profile;
+    if (leaders.length === 1) {
+        profile = profileData[leaders[0]];
+    } else {
+        profile = profileData.mixed;
+    }
+
+    document.getElementById('profile-name').textContent = profile.name;
+    document.getElementById('profile-text').textContent = profile.text;
+    document.getElementById('profile-subtext').textContent = profile.subtext;
+
+    const el = document.getElementById('final-profile');
+    el.style.display = 'block';
+}
+
+function resetQuiz() {
+    for (let k in responses) delete responses[k];
+
+    for (let i = 1; i <= 4; i++) {
+        // Reset pips
+        document.getElementById(`pip-${i}`).classList.remove('filled');
+        // Reset results
+        const r = document.getElementById(`result-${i}`);
+        r.style.display = 'none';
+        r.innerHTML = '';
+        // Reset options
+        document.querySelectorAll(`#scenario-${i} .option`).forEach(o => {
+            o.classList.remove('selected', 'dimmed');
+        });
+        // Hide scenarios 2–4
+        if (i > 1) document.getElementById(`scenario-${i}`).style.display = 'none';
+    }
+
+    document.getElementById('final-profile').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
